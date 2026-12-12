@@ -72,11 +72,14 @@ MatiSafe/
    `database/matisafe_db.sql` is intentionally excluded from this public
    repository because it contains seeded demo accounts and passwords. Never
    publish or deploy those demo credentials.
-6. Confirm credentials in `config/database.php`. The supplied local config
-   matches the shown MySQL port. For a standard XAMPP MySQL setup, change
-   `DB_PORT` from `3308` to `3306`.
+6. Copy `config/database.local.example.php` to
+   `config/database.local.php` and enter the database host, name, username,
+   password, and port supplied by your host. This local file is git-ignored.
+   Environment variables named `MATISAFE_DB_HOST`, `MATISAFE_DB_PORT`,
+   `MATISAFE_DB_NAME`, `MATISAFE_DB_USER`, `MATISAFE_DB_PASS`, and
+   `MATISAFE_DB_CHARSET` can also configure the connection and take precedence.
    - Host: `127.0.0.1`
-   - MySQL port: `3308` (standard XAMPP default: `3306`)
+   - MySQL port: `3306` (XAMPP may use `3308`)
    - Database: `matisafe_db`
    - Username: `root`
    - Password: *(empty)*
@@ -106,6 +109,22 @@ Use `http://localhost/MatiSafe/` instead if Apache uses its default port 80.
 The root URL opens the public `index.php` homepage. The `index.html` file only
 explains the setup; Apache/PHP and MySQL are required. VS Code Live Server
 cannot execute PHP or connect the registration form to MySQL.
+
+### Free-hosting trial
+
+[InfinityFree](https://www.infinityfree.com/) currently advertises a free
+subdomain, PHP 8.4, MySQL 8, and SSL. You must create the hosting account,
+database, and FTP/File Manager access yourself; this repository cannot create
+those accounts or a live URL. Upload the application files and Composer
+dependencies, then add the host-provided database settings in the
+git-ignored `config/database.local.php`. The public repository intentionally
+does not include the local demonstration database dump or its demo accounts.
+
+Before relying on any free host, confirm HTTPS works for the assigned
+subdomain, PHP cURL/OpenSSL are enabled, outbound HTTPS requests to Web Push
+services are allowed, and the database contains your privately provisioned
+MatiSafe data. Free shared hosting is suitable only for testing, not official
+emergency operations.
 
 All sample hazard polygons and route distances in the local demonstration
 database are **not official hazard boundaries or verified routes**.
@@ -304,6 +323,9 @@ Make `uploads/` and `uploads/incidents/` writable by the web server
 - Web Push requires PHP 8.2+, OpenSSL P-256 support, cURL, a valid VAPID
   contact email, and the database migration above. iOS notifications work
   only for installed Home Screen web apps on iOS/iPadOS 16.4+.
+- Free shared hosting is suitable only for demonstration/testing, not official
+  emergency operations. Check PHP 8.2+, MySQL, HTTPS, Composer dependency
+  upload, and outbound HTTPS support for push before choosing a host.
 - Hazard polygons, evacuation-route distances, and travel times are
   **demonstration data** — replace them with DRRMO/MGB/PAGASA-verified data
   before any real-world use.

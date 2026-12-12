@@ -13,12 +13,52 @@
  */
 declare(strict_types=1);
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', 3308);
-define('DB_NAME', 'matisafe_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_CHARSET', 'utf8mb4');
+$localConfigFile = __DIR__ . '/database.local.php';
+$localConfig = [];
+if (is_file($localConfigFile)) {
+    $loadedConfig = require $localConfigFile;
+    if (!is_array($loadedConfig)) {
+        throw new RuntimeException('config/database.local.php must return a database configuration array.');
+    }
+    $localConfig = $loadedConfig;
+}
+
+$environmentConfig = [
+    'host' => getenv('MATISAFE_DB_HOST'),
+    'port' => getenv('MATISAFE_DB_PORT'),
+    'name' => getenv('MATISAFE_DB_NAME'),
+    'user' => getenv('MATISAFE_DB_USER'),
+    'pass' => getenv('MATISAFE_DB_PASS'),
+    'charset' => getenv('MATISAFE_DB_CHARSET'),
+];
+$defaults = [
+    'host' => '127.0.0.1',
+    'port' => 3308,
+    'name' => 'matisafe_db',
+    'user' => 'root',
+    'pass' => '',
+    'charset' => 'utf8mb4',
+];
+$databaseConfig = [];
+foreach ($defaults as $key => $default) {
+    $environmentValue = $environmentConfig[$key];
+    $localValue = $localConfig[$key] ?? null;
+    $databaseConfig[$key] = $environmentValue !== false && $environmentValue !== ''
+        ? $environmentValue
+        : ($localValue !== null ? $localValue : $default);
+}
+
+$databasePort = filter_var($databaseConfig['port'], FILTER_VALIDATE_INT);
+if ($databasePort === false || $databasePort < 1 || $databasePort > 65535) {
+    throw new RuntimeException('The MatiSafe database port must be an integer between 1 and 65535.');
+}
+
+define('DB_HOST', (string) $databaseConfig['host']);
+define('DB_PORT', $databasePort);
+define('DB_NAME', (string) $databaseConfig['name']);
+define('DB_USER', (string) $databaseConfig['user']);
+define('DB_PASS', (string) $databaseConfig['pass']);
+define('DB_CHARSET', (string) $databaseConfig['charset']);
 
 /**
  * Returns a shared PDO connection. Reuses a static instance per request.

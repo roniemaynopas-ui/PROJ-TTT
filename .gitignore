@@ -1,5 +1,6 @@
 /vendor/
 /database/matisafe_db.sql
+/config/database.local.php
 /uploads/*
 !/uploads/.gitkeep
 .env
