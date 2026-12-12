@@ -52,15 +52,15 @@
 <main>
     <div class="brand">MatiSafe · Local setup</div>
     <h1>Run the PHP version to use your database</h1>
-    <p>Your MySQL database is ready, but this <code>index.html</code> file is static and cannot connect to MySQL. MatiSafe’s database-backed pages run through PHP.</p>
+    <p>GitHub Pages can display this setup page, but it cannot run MatiSafe’s PHP code or connect to MySQL. The full application needs a PHP/MySQL host. If MatiSafe is installed on this computer and WAMP is running, use the local link below.</p>
     <ol>
-        <li>Start Apache/PHP and MySQL.</li>
-        <li>Put the MatiSafe folder inside your web server’s document root.</li>
-        <li>Open <code>http://localhost/MatiSafe/index.php</code> (include your Apache port if it is not the default).</li>
+        <li>Start WAMP, including Apache and MySQL.</li>
+        <li>Make sure the MatiSafe folder is installed in WAMP’s web root.</li>
+        <li>Open the local homepage on this computer.</li>
     </ol>
-    <a class="button" href="http://localhost/MatiSafe/index.php">Open the PHP homepage</a>
+    <a class="button" href="http://localhost:8080/MatiSafe/index.php">Open local MatiSafe</a>
     <div class="note">
-        <p>VS Code Live Server only serves static files. It cannot run PHP or database queries; use Apache/XAMPP for registration and login backed by MySQL.</p>
+        <p>This localhost link only works on the computer where MatiSafe is installed. For a public website, deploy the app to a PHP/MySQL hosting provider; GitHub Pages cannot host PHP.</p>
     </div>
 </main>
 </body>
