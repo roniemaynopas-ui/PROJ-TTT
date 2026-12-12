@@ -1,0 +1,30 @@
+/* =====================================================================
+   MatiSafe - Admin dashboard styles
+   ===================================================================== */
+.admin-app .welcome-banner { background: linear-gradient(120deg, var(--navy), #0d3a66 70%, var(--primary)); }
+
+/* admin filter bar slightly tighter */
+.admin-app .filter-bar { background: #fff; }
+
+/* Keep admin table controls consistent with the shared button system. */
+.admin-app .table input:not([type="hidden"]),
+.admin-app .table select {
+  min-height: 34px; padding: .35rem .5rem; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); color: var(--ink); background: #fff; font: inherit;
+}
+.admin-app .table .row-actions select { min-width: 92px; }
+
+/* logo preview in settings */
+.logo-preview { width: 110px; height: 110px; border: 1px dashed var(--line); border-radius: 12px; display: grid; place-items: center; margin-bottom: .8rem; background: var(--line-soft); }
+.logo-preview img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+/* admin draw map a bit taller */
+#adminMap { height: 420px; margin: .5rem 0 .8rem; }
+.draw-row textarea { width: 100%; }
+.hazard-vertex { background: #fff; border: 2px solid #0879e8; border-radius: 50%; box-shadow: 0 1px 5px #0b2d5070; }
+
+/* compact stat numbers on wide admin dashboard */
+.admin-app .stat-grid { grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); }
+
+/* modal checkbox grid inside wide modal */
+.modal-card.wide .checkbox-grid { max-height: 220px; }

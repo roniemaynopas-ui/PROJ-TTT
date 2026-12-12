@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b2d50">
+    <title>Run MatiSafe with PHP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: grid;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            place-items: center;
+            background: #f2f6fb;
+            color: #17263a;
+            font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+        }
+        main {
+            width: min(100%, 620px);
+            padding: 32px;
+            border: 1px solid #dfe7f0;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 16px 42px #0b2d5017;
+        }
+        .brand { color: #0879e8; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        h1 { margin: 10px 0; color: #0b2d50; font-size: clamp(26px, 5vw, 36px); }
+        p, li { color: #586a80; font-size: 14px; line-height: 1.65; }
+        ol { padding-left: 22px; }
+        .button {
+            display: inline-flex;
+            margin-top: 12px;
+            padding: 12px 17px;
+            border-radius: 8px;
+            background: #0879e8;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+        .note { margin-top: 22px; padding: 13px; border-left: 4px solid #ed9b13; background: #fff8e8; }
+        .note p { margin: 0; font-size: 12px; }
+        code { color: #0b2d50; font-weight: 700; }
+    </style>
+</head>
+<body>
+<main>
+    <div class="brand">MatiSafe · Local setup</div>
+    <h1>Run the PHP version to use your database</h1>
+    <p>Your MySQL database is ready, but this <code>index.html</code> file is static and cannot connect to MySQL. MatiSafe’s database-backed pages run through PHP.</p>
+    <ol>
+        <li>Start Apache/PHP and MySQL.</li>
+        <li>Put the MatiSafe folder inside your web server’s document root.</li>
+        <li>Open <code>http://localhost:8080/MatiSafe/index.php</code> (adjust the folder or port if yours differs).</li>
+    </ol>
+    <a class="button" href="http://localhost:8080/MatiSafe/index.php">Open the PHP homepage</a>
+    <div class="note">
+        <p>VS Code Live Server only serves static files. It cannot run PHP or database queries; use Apache/XAMPP for registration and login backed by MySQL.</p>
+    </div>
+</main>
+</body>
+</html>
