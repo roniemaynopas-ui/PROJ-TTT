@@ -26,17 +26,6 @@ function is_admin(): bool
     return is_logged_in() && ($_SESSION['role'] ?? '') === 'admin';
 }
 
-/** Fetch the full admin row from the DB. */
-function current_admin_row(): array
-{
-    if (!is_admin()) {
-        return [];
-    }
-    $stmt = db()->prepare('SELECT * FROM users WHERE id = ?');
-    $stmt->execute([$_SESSION['user_id']]);
-    return $stmt->fetch() ?: [];
-}
-
 /**
  * Prevent an administrator from removing their own last admin access.
  * Returns true if downgrading $userId to non-admin would leave zero admins.

@@ -26,17 +26,6 @@ function json_response($data, int $code = 200): void
     exit;
 }
 
-/** Read JSON body from a php://input POST/PUT request. */
-function read_json_body(): array
-{
-    $raw = file_get_contents('php://input');
-    if ($raw === '' || $raw === false) {
-        return [];
-    }
-    $data = json_decode($raw, true);
-    return is_array($data) ? $data : [];
-}
-
 /** CSRF token helpers. */
 function csrf_token(): string
 {
