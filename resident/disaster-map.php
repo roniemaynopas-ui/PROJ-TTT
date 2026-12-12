@@ -37,9 +37,6 @@ require __DIR__ . '/../includes/header.php';
 <div class="map-layout">
     <div class="map-wrap">
         <div id="map" class="map-full" data-mode="full"></div>
-        <div class="map-offline-note" id="mapOfflineNote" hidden>
-            ⚠ Map tiles unavailable. You appear to be offline — only previously cached data is shown.
-        </div>
     </div>
 
     <aside class="map-sidepanel card">

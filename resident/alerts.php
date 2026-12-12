@@ -28,7 +28,7 @@ require __DIR__ . '/../includes/header.php';
         <p class="muted">Active alerts published by the Mati City DRRMO. This page refreshes automatically.</p>
     </div>
     <div class="refresh-indicator" id="refreshInd">
-        <span class="conn-dot"></span> <span id="refreshLabel">Live</span>
+        <span>Live</span>
         <span class="muted small" id="lastRefresh"></span>
     </div>
 </div>

@@ -38,13 +38,12 @@ if ($_logoSetting !== '') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php require __DIR__ . '/pwa-head.php'; ?>
     <meta name="description" content="<?php echo e($sysName); ?> - Disaster Education and Emergency Response System for <?php echo e($sysLocation); ?>">
     <title><?php echo e($pageTitle); ?> · <?php echo e($sysName); ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php echo e(base_url('assets/css/style.css')); ?>?v=20261211-controls">
+    <link rel="stylesheet" href="<?php echo e(base_url('assets/css/style.css')); ?>?v=20261212-cleanup">
     <?php if ($isAdminCtx): ?>
     <link rel="stylesheet" href="<?php echo e(base_url('assets/css/admin.css')); ?>?v=20261211-controls">
     <?php else: ?>
@@ -79,10 +78,6 @@ if ($_logoSetting !== '') {
         </nav>
 
         <div class="sidebar-footer">
-            <div class="conn-status" id="connStatus" data-online="1">
-                <span class="conn-dot"></span>
-                <span class="conn-label">Online</span>
-            </div>
             <a class="logout-link" href="<?php echo e(base_url('logout.php')); ?>">
                 <?php echo ms_icon('logout'); ?> Logout
             </a>
@@ -139,17 +134,10 @@ if ($_logoSetting !== '') {
                         </li>
                     </ul>
                 </div>
-                <?php require __DIR__ . '/pwa-controls.php'; ?>
             </div>
         </header>
 
         <main class="content<?php echo $fullWidth ? ' content-wide' : ''; ?>" id="content">
-        <div class="offline-banner" id="offlineNotice" role="status" aria-live="polite" hidden>
-            <strong>OFFLINE MODE</strong>
-            Cached contacts and center details may be outdated. Live alerts, incident updates, routes, and maps require an internet connection.
-            <span id="offlineDataTime"></span>
-        </div>
-
         <?php
         /** Render an inline SVG icon by name. Native SVG (no external library). */
         function ms_icon(string $name): string

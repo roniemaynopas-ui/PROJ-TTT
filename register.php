@@ -45,12 +45,10 @@ $sysName   = setting('system_name', 'MatiSafe');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php require __DIR__ . '/includes/pwa-head.php'; ?>
     <title>Register · <?php echo e($sysName); ?></title>
-    <link rel="stylesheet" href="<?php echo e(base_url('assets/css/style.css')); ?>?v=20261211-controls">
+    <link rel="stylesheet" href="<?php echo e(base_url('assets/css/style.css')); ?>?v=20261212-cleanup">
 </head>
 <body class="auth-body registration-body">
-    <?php require __DIR__ . '/includes/pwa-controls.php'; ?>
     <div class="auth-shell">
         <div class="auth-brand">
             <img class="brand-logo" src="<?php echo e(base_url('assets/images/matisafe-emblem-circle.png')); ?>" alt="MatiSafe Emergency Response System">
@@ -112,6 +110,5 @@ $sysName   = setting('system_name', 'MatiSafe');
             </div>
         </div>
     </div>
-    <script src="<?php echo e(base_url('assets/js/pwa.js')); ?>"></script>
 </body>
 </html>

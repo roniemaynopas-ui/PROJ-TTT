@@ -72,7 +72,6 @@ require __DIR__ . '/../includes/header.php';
 
     <div class="map-wrap">
         <div id="map" class="map-full" data-mode="route"></div>
-        <div class="map-offline-note" id="mapOfflineNote" hidden>⚠ Map tiles unavailable (offline).</div>
     </div>
 </div>
 

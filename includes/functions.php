@@ -339,7 +339,7 @@ function base_url(string $path = ''): string
     return $root . '/' . ltrim($path, '/');
 }
 
-/** Generate a short random client reference (used for offline reports). */
+/** Generate a short random reference for incident reports. */
 function gen_client_ref(): string
 {
     return 'R' . date('ymd') . strtoupper(bin2hex(random_bytes(3)));

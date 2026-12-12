@@ -64,13 +64,6 @@
 
     L.control.zoom({ position: 'topleft' }).addTo(state.map);
 
-    // Detect tile load failures (offline) to show the note.
-    var note = el('mapOfflineNote');
-    var tileErrorTimer = null;
-    state.map.on('tileerror', function () {
-      if (note) note.hidden = false;
-    });
-
     // Load data layers (skip in route-only mode which only needs centers for reference).
     loadCenters();
     loadHazards();

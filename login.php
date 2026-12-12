@@ -50,12 +50,10 @@ unset($_SESSION['registration_success']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php require __DIR__ . '/includes/pwa-head.php'; ?>
     <title>Login · <?php echo e($sysName); ?></title>
-    <link rel="stylesheet" href="<?php echo e(base_url('assets/css/style.css')); ?>?v=20261211-controls">
+    <link rel="stylesheet" href="<?php echo e(base_url('assets/css/style.css')); ?>?v=20261212-cleanup">
 </head>
 <body class="auth-body">
-    <?php require __DIR__ . '/includes/pwa-controls.php'; ?>
     <div class="auth-shell">
         <div class="auth-brand">
             <img class="brand-logo" src="<?php echo e(base_url('assets/images/matisafe-emblem-circle.png')); ?>" alt="MatiSafe Emergency Response System">
@@ -100,6 +98,5 @@ unset($_SESSION['registration_success']);
 
         </div>
     </div>
-    <script src="<?php echo e(base_url('assets/js/pwa.js')); ?>"></script>
 </body>
 </html>

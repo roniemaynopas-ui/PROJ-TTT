@@ -160,7 +160,6 @@ function gen_client_ref_for(int $id): string {
             <li>Uploaded photos may be used by responders to assess the situation.</li>
             <li>You can track the status of your report under <a href="<?php echo e(base_url('resident/my-reports.php')); ?>">My Reports</a>.</li>
         </ul>
-        <p class="muted small">If you lose connectivity, your report is saved locally and synced automatically when you reconnect (see the Offline indicator).</p>
     </aside>
 </div>
 
@@ -179,20 +178,5 @@ document.getElementById('captureGps').addEventListener('click', function () {
     }, { enableHighAccuracy: true, timeout: 10000 });
 });
 
-// Offline submission: if the browser is offline, queue the report locally
-// instead of posting to the server. It syncs automatically when reconnected.
-document.getElementById('incidentForm').addEventListener('submit', function (ev) {
-    if (navigator.onLine) return;            // let the normal PHP POST proceed
-    ev.preventDefault();
-    var form = this;
-    var photoInput = document.getElementById('photo');
-    var file = photoInput && photoInput.files && photoInput.files[0];
-    function finish(photoDataUrl) {
-        var ref = MatiSafe.Offline.queueFromForm(form, photoDataUrl);
-        MatiSafe.toast('You are offline. Report saved locally (ref ' + ref + '). It will be delivered when you reconnect.', 'info');
-        setTimeout(function () { window.location.href = '<?php echo e(base_url("resident/my-reports.php?pending=1")); ?>'; }, 1200);
-    }
-    if (file) { MatiSafe.Offline.downscaleImage(file, finish); } else { finish(null); }
-});
 </script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -20,16 +20,7 @@
         if (!res || !res.ok) return;
         var s = res.stats || {};
         if (el('statAlerts')) el('statAlerts').textContent = s.activeAlerts;
-        setStatus(res.online);
-      }).catch(function () { setStatus(false); });
-  }
-
-  function setStatus(online) {
-    var cs = el('connStatus');
-    if (cs) { cs.setAttribute('data-online', online ? '1' : '0'); var l = cs.querySelector('.conn-label'); if (l) l.textContent = online ? 'Online' : 'Offline'; }
-    var ds = el('dashStatus'), dsl = el('dashStatusLabel');
-    if (ds) ds.querySelector('.conn-dot');
-    if (dsl) dsl.textContent = online ? 'System Online' : 'Offline — showing cached data';
+      }).catch(function (error) { console.error('Could not refresh dashboard:', error); });
   }
 
   /* ---- Alerts page live refresh ---- */
@@ -43,10 +34,7 @@
         renderAlertsList(list, res.data || []);
         var lr = el('lastRefresh');
         if (lr) lr.textContent = 'Updated ' + new Date().toLocaleTimeString();
-        var rl = el('refreshLabel'); if (rl) rl.textContent = navigator.onLine ? 'Live' : 'Offline';
-      }).catch(function () {
-        var rl = el('refreshLabel'); if (rl) rl.textContent = 'Offline';
-      });
+      }).catch(function (error) { console.error('Could not refresh alerts:', error); });
   }
 
   function renderAlertsList(host, alerts) {
@@ -80,7 +68,5 @@
     // intervals
     setInterval(refreshDashboard, DASH_INTERVAL);
     setInterval(refreshAlertsPage, ALERT_INTERVAL);
-    // when returning online, refresh immediately
-    window.addEventListener('online', function () { refreshDashboard(); refreshAlertsPage(); });
   });
 })();

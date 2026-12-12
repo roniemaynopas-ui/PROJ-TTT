@@ -6,38 +6,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/admin_auth.php';
-require_once __DIR__ . '/../includes/push_notifications.php';
 require_admin();
 
 $adminId = (int) $_SESSION['user_id'];
 $msg = ''; $err = '';
-$sendPublishedPush = static function (int $alertId) use (&$msg, &$err): void {
-    $stmt = db()->prepare('SELECT * FROM alerts WHERE id=? AND status=\'published\'');
-    $stmt->execute([$alertId]);
-    $alert = $stmt->fetch();
-    if (!$alert) {
-        $err = 'Alert was published, but its notification details could not be loaded.';
-        error_log('MatiSafe push skipped: published alert #' . $alertId . ' could not be loaded.');
-        return;
-    }
-
-    try {
-        $result = push_send_alert($alert);
-    } catch (Throwable $error) {
-        error_log('MatiSafe push delivery failed for alert #' . $alertId . ': ' . $error->getMessage());
-        $err = 'Alert was published, but push delivery failed. Check the server error log.';
-        return;
-    }
-    log_audit('ALERT_PUSH', 'alerts', 'Push delivery for alert #' . $alertId . ': ' . (int) $result['sent'] . ' device(s) sent, ' . (int) $result['failed'] . ' failed');
-    if ($result['message'] !== '') {
-        $err = 'Alert was published, but no push message was sent: ' . $result['message'];
-    } elseif ($result['failed'] > 0) {
-        $err = 'Alert was published and sent to ' . (int) $result['sent'] . ' device(s); ' . (int) $result['failed'] . ' delivery attempt(s) failed. See the server error log.';
-    } else {
-        $msg = 'Alert published and delivered to ' . (int) $result['sent'] . ' subscribed device(s).';
-    }
-};
-
 // ---- Handle actions ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_verify()) {
@@ -61,12 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $err = 'Title, type, severity and description are required.';
             } else {
                 $expSql = $expires !== '' ? date('Y-m-d H:i:s', strtotime($expires)) : null;
-                $notifyResidents = false;
                 if ($id > 0) {
-                    $previous = db()->prepare('SELECT status FROM alerts WHERE id=?');
-                    $previous->execute([$id]);
-                    $previousStatus = $previous->fetchColumn();
-                    $notifyResidents = $status === 'published' && $previousStatus !== 'published';
                     $stmt = db()->prepare(
                         "UPDATE alerts SET title=?, alert_type=?, severity=?, description=?, recommended_action=?, source=?, issuing_authority=?, status=?, expires_at=?, published_at=IF(?='published',COALESCE(published_at,NOW()),published_at) WHERE id=?"
                     );
@@ -82,26 +49,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pubAt = ($status === 'published') ? date('Y-m-d H:i:s') : null;
                     $stmt->execute([$title, $type, $sev, $desc, $act, $src, $auth, $status, $expSql, $pubAt, $adminId]);
                     $id = (int) db()->lastInsertId();
-                    $notifyResidents = $status === 'published';
                     log_audit('ALERT_CREATE', 'alerts', 'Created alert #' . $id . ': ' . $title);
                 }
                 $insB = db()->prepare('INSERT IGNORE INTO alert_barangays (alert_id, barangay_id) VALUES (?,?)');
                 foreach ($bgy as $bid) { $insB->execute([$id, (int)$bid]); }
                 $msg = 'Alert saved.';
-                if ($notifyResidents) $sendPublishedPush($id);
             }
         } elseif ($action === 'publish') {
             $id = (int) ($_POST['id'] ?? 0);
-            $current = db()->prepare("SELECT status FROM alerts WHERE id=?");
+            $current = db()->prepare("SELECT id FROM alerts WHERE id=?");
             $current->execute([$id]);
-            $previousStatus = $current->fetchColumn();
-            if ($previousStatus === false) {
+            if ($current->fetchColumn() === false) {
                 $err = 'Alert not found.';
             } else {
                 db()->prepare("UPDATE alerts SET status='published', published_at=COALESCE(published_at, NOW()) WHERE id=?")->execute([$id]);
                 log_audit('ALERT_PUBLISH', 'alerts', 'Published alert #' . $id);
                 $msg = 'Alert published — now visible to residents.';
-                if ($previousStatus !== 'published') $sendPublishedPush($id);
             }
         } elseif ($action === 'deactivate') {
             $id = (int) ($_POST['id'] ?? 0);

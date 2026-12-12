@@ -106,9 +106,6 @@ require __DIR__ . '/../includes/header.php';
         <h2>Welcome, <?php echo e(explode(' ', $_SESSION['full_name'])[0]); ?> 👋</h2>
         <p><?php echo e(setting('system_tagline')); ?> — Stay informed about hazards and evacuation in <?php echo e(setting('system_location')); ?>.</p>
     </div>
-    <div class="welcome-status" id="dashStatus">
-        <span class="conn-dot"></span> <span id="dashStatusLabel">Checking connectivity…</span>
-    </div>
 </div>
 
 <?php if ($topAlert): ?>

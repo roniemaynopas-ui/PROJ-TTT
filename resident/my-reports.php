@@ -52,8 +52,6 @@ require __DIR__ . '/../includes/header.php';
     <a class="btn btn-primary" href="<?php echo e(base_url('resident/report-incident.php')); ?>"><?php echo ms_icon('plus'); ?> New Report</a>
 </div>
 
-<div id="pendingNotice" style="display:none"></div>
-
 <?php if ($detail && $history): $si = incident_status_info($detail['status']); ?>
 <section class="card detail-card">
     <div class="card-head">

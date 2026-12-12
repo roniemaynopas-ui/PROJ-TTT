@@ -65,7 +65,6 @@ $dashboardUrl = current_role() === 'admin'
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php require __DIR__ . '/includes/pwa-head.php'; ?>
     <meta name="description" content="MatiSafe public disaster alerts, evacuation center information, preparedness guidance, and emergency hotlines for Mati City.">
     <title><?php echo e($sysName); ?> · Be Prepared. Stay Safe.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,8 +96,6 @@ $dashboardUrl = current_role() === 'admin'
         .nav-links a{color:#4d5e73;font-size:12px;font-weight:650;transition:color .15s}
         .nav-links a:hover{color:var(--blue)}
         .nav-cta{display:flex;align-items:center;gap:8px}
-        .nav-cta .pwa-controls{display:flex;align-items:center}
-        .nav-cta .pwa-install-button{min-height:40px;padding:9px 13px;border-color:#cdd8e5;background:#fff;color:var(--navy);font-size:12px}
         .btn{display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:8px;padding:9px 15px;border:1px solid transparent;border-radius:8px;font-size:12px;font-weight:750;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
         .btn:hover{transform:translateY(-1px)}
         .btn-primary{background:var(--blue);color:#fff;box-shadow:0 5px 14px #0879e82b}
@@ -131,10 +128,6 @@ $dashboardUrl = current_role() === 'admin'
         .hero .btn-outline:hover{background:#ffffff17}
         .hero-footnote{display:flex;align-items:center;gap:9px;margin-top:24px;color:#b8cce0;font-size:11px}
         .status-dot{width:8px;height:8px;border-radius:50%;background:#51c47d}
-        .offline-banner{display:flex;align-items:center;gap:8px;margin:12px auto;padding:12px 16px;border:1px solid #f0d99c;border-radius:10px;background:#fff6e5;color:#714f00;font-size:12px}
-        .offline-banner[hidden]{display:none}
-        .pwa-offline-fab{position:fixed;z-index:2000;top:10px;left:10px;right:10px;max-width:850px;margin:0 auto;box-shadow:0 6px 20px #0b2d5025}
-
         .alert-strip{position:relative;z-index:2;margin-top:-22px}
         .alert-box{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid #f1b6bb;border-left:5px solid var(--red);border-radius:11px;background:#fff;box-shadow:0 10px 24px #0b2d5012}
         .alert-icon{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border-radius:11px;background:#fbe7e9;color:var(--red);font-size:20px;font-weight:900}
@@ -261,7 +254,6 @@ $dashboardUrl = current_role() === 'admin'
             <a href="#hotlines">Emergency Hotlines</a>
         </nav>
         <div class="nav-cta">
-            <?php require __DIR__ . '/includes/pwa-controls.php'; ?>
             <?php if ($isLoggedIn): ?>
                 <a class="btn btn-outline" href="<?php echo e($dashboardUrl); ?>">Dashboard</a>
                 <a class="btn btn-primary" href="<?php echo e(base_url('logout.php')); ?>">Logout</a>
@@ -272,11 +264,6 @@ $dashboardUrl = current_role() === 'admin'
         </div>
     </div>
 </header>
-
-<div class="container offline-banner" id="publicOfflineNotice" role="status" aria-live="polite" hidden>
-    <strong>OFFLINE MODE</strong>
-    This page may show saved information. Live disaster alerts, evacuation updates, and maps require an internet connection.
-</div>
 
 <main>
     <section class="hero" id="home">
@@ -476,7 +463,6 @@ $dashboardUrl = current_role() === 'admin'
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="<?php echo e(base_url('assets/js/pwa.js')); ?>"></script>
 <script>
     (function () {
         var menuButton = document.querySelector('.mobile-menu');

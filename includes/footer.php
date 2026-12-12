@@ -40,9 +40,6 @@ $extraScripts = $extraScripts ?? '';
     };
 </script>
 <script src="<?php echo e(base_url('assets/js/main.js')); ?>"></script>
-<script src="<?php echo e(base_url('assets/js/offline.js')); ?>"></script>
-<script src="<?php echo e(base_url('assets/js/pwa.js')); ?>"></script>
-<script src="<?php echo e(base_url('assets/js/push.js')); ?>"></script>
 <?php echo $extraScripts; ?>
 </body>
 </html>
